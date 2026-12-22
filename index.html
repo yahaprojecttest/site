@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Photo Lab Volkov Artem — Фотограф в Перми</title>
+<meta name="description" content="Фотограф в Перми. Снимаю людей, которые ненавидят фотографироваться. 30–50 обработанных кадров за 5 дней.">
+
+<!--
+  ============================================================
+  ЧТО ЗАМЕНИТЬ ПЕРЕД ПУБЛИКАЦИЕЙ
+  ============================================================
+  1. ЦИФРЫ (блок .stats):
+     — 7 лет, 500+ съёмок, 5 дней, 30–50 кадров
+     — заменить на реальные. Если цифр нет — уберите блок целиком.
+
+  2. КЕЙСЫ (блок #cases):
+     — три истории «запрос → результат» — сейчас гипотезы.
+     — заменить на реальные или уберите блок.
+
+  3. ОТЗЫВЫ (блок #reviews):
+     — Мария К., Ирина П., Дмитрий С. — заглушки.
+     — заменить на реальных клиентов (имя, роль, цитата).
+
+  4. ПАКЕТЫ (блок #packages):
+     — «Прогулка / Портрет / Семья», цены, состав — придуманы.
+     — заменить на реальные услуги, цены и то, что входит.
+
+  5. FAQ (блок #faq):
+     — ответы про оплату, сроки, «9 из 10» — гипотезы.
+     — заменить на реальные условия.
+
+  6. КОНТАКТЫ (блок #contact):
+     — email, VK, Telegram — заглушки с alert.
+     — заменить href на реальные ссылки (mailto:, https://vk.com/..., https://t.me/...)
+       и убрать onclick="alert(...)".
+
+  7. ФОТО:
+     — images/1.webp … images/10.webp — уже стоят.
+     — в кейсах и галерее — подставить те, что подходят по смыслу.
+
+  8. ТЕКСТЫ (hero, обо мне, процесс):
+     — если фотограф так не говорит — поправить под его манеру.
+     — самые «продажные» фразы: «ненавидят фотографироваться»,
+       «отвечу в течение часа», «остальное сделает свет».
+
+  9. ГОРОД:
+     — «Пермь» — если другой, заменить везде (title, meta, hero, контакты).
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fcfdfd;
+    --ink:#151515;
+    --line:rgba(21,21,21,.12);
+    --dim:rgba(21,21,21,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  /* ===== БОКОВАЯ ПАНЕЛЬ ===== */
+  .side-panel{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:990;display:flex;flex-direction:column;gap:36px}
+  .brand{display:flex;flex-direction:column;gap:2px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;line-height:1.1;letter-spacing:.14em;color:var(--ink);white-space:nowrap}
+  .brand .line1{font-size:11px;font-weight:700}
+  .brand .line2{font-size:11px;font-weight:400;opacity:.55}
+  .side-nav{display:flex;flex-direction:column;gap:12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .side-nav a{color:var(--ink);opacity:.45;transition:opacity .25s, transform .25s;display:inline-block;white-space:nowrap}
+  .side-nav a:hover{opacity:1;transform:translateX(4px)}
+  .side-nav a.active{opacity:1}
+
+  /* ===== МОБИЛЬНАЯ ШАПКА ===== */
+  .mobile-header{display:none;position:fixed;top:0;left:0;right:0;z-index:995;background:rgba(252,253,253,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px;align-items:center;justify-content:space-between;gap:12px}
+  .mobile-brand{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;color:var(--ink);white-space:nowrap}
+  .mobile-brand span{display:block;font-weight:400;opacity:.55;margin-top:2px}
+  .burger{display:flex;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:8px;flex-shrink:0}
+  .burger span{display:block;width:22px;height:1.5px;background:var(--ink);transition:transform .3s ease, opacity .3s ease}
+  .burger.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  .burger.active span:nth-child(2){opacity:0}
+  .burger.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+  /* ===== МОБИЛЬНОЕ МЕНЮ ===== */
+  .mobile-menu{position:fixed;inset:0;z-index:994;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:80px 24px 40px;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s ease, transform .35s ease, visibility .35s}
+  .mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0)}
+  .mobile-menu a{font-size:22px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);opacity:.55;transition:opacity .25s}
+  .mobile-menu a:hover,.mobile-menu a:active{opacity:1}
+  .mobile-menu .menu-brand{position:absolute;top:24px;left:16px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);line-height:1.2}
+  .mobile-menu .menu-brand span{display:block;font-weight:400;opacity:.55;margin-top:2px}
+
+  /* ===== HERO = ОБЕЩАНИЕ ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    padding:20px 20px 20px 200px;
+    background:var(--bg);
+    display:flex;
+    align-items:center;
+  }
+  .hero-inner{
+    max-width:1320px;
+    width:100%;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:60px;
+    align-items:center;
+  }
+  .hero-copy .eyebrow{
+    display:inline-flex;align-items:center;gap:12px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--ink);margin-bottom:32px;
+  }
+  .hero-copy .eyebrow::before{content:'';width:32px;height:1px;background:var(--ink)}
+  .hero-copy h1{
+    font-size:clamp(34px,4.6vw,64px);
+    font-weight:300;
+    line-height:1.05;
+    letter-spacing:-.02em;
+    margin-bottom:28px;
+  }
+  .hero-copy h1 em{font-style:italic}
+  .hero-copy .lead{
+    font-size:clamp(16px,1.6vw,20px);
+    line-height:1.55;
+    font-weight:300;
+    color:var(--dim);
+    max-width:520px;
+    margin-bottom:40px;
+  }
+  .hero-copy .lead strong{color:var(--ink);font-weight:500}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:12px;
+    padding:18px 36px;
+    background:var(--ink);color:#fff;
+    border-radius:100px;
+    font-size:12px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;
+    transition:transform .3s ease, opacity .3s ease;
+  }
+  .btn-primary:hover{transform:translateY(-3px);opacity:.9}
+  .btn-primary .arrow{font-size:16px;transition:transform .3s}
+  .btn-primary:hover .arrow{transform:translateX(4px)}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:18px 28px;
+    border:1px solid var(--line);
+    border-radius:100px;
+    font-size:12px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink);
+    transition:border-color .3s ease;
+  }
+  .btn-ghost:hover{border-color:var(--ink)}
+
+  /* Hero визуал — 3 фото веером */
+  .hero-visual{
+    position:relative;
+    aspect-ratio:1/1.1;
+    min-height:420px;
+  }
+  .hero-photo{
+    position:absolute;
+    overflow:hidden;
+    background:#e8e6e0;
+    box-shadow:0 20px 50px rgba(21,21,21,.15);
+    transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.03)}
+  .hero-photo.p1{left:0;top:8%;width:56%;aspect-ratio:4/5;z-index:3;transform:rotate(-3deg)}
+  .hero-photo.p2{right:4%;top:0;width:52%;aspect-ratio:4/5;z-index:2;transform:rotate(3deg)}
+  .hero-photo.p3{left:22%;bottom:0;width:52%;aspect-ratio:4/5;z-index:4;transform:rotate(1deg)}
+  .hero-visual:hover .p1{transform:rotate(-5deg) translateY(-6px)}
+  .hero-visual:hover .p2{transform:rotate(5deg) translateY(-6px)}
+  .hero-visual:hover .p3{transform:rotate(2deg) translateY(-6px)}
+
+  /* ===== SECTION BASE ===== */
+  section{padding:120px 20px 120px 200px;position:relative}
+  .container{max-width:1320px;margin:0 auto}
+  .section-label{font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--ink);margin-bottom:56px;display:flex;align-items:center;gap:14px}
+  .section-label::before{content:'+';font-size:16px;font-weight:700;color:var(--ink)}
+  .section-title{
+    font-size:clamp(28px,3.6vw,48px);
+    font-weight:300;
+    line-height:1.1;
+    letter-spacing:-.015em;
+    max-width:820px;
+    margin-bottom:24px;
+  }
+  .section-title em{font-style:italic}
+  .section-sub{
+    font-size:16px;line-height:1.6;font-weight:300;
+    color:var(--dim);max-width:620px;margin-bottom:56px;
+  }
+
+  /* ===== REVEAL ===== */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+  .reveal.d1{transition-delay:.08s}
+  .reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}
+
+  /* ===== ЦИФРЫ ===== */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+    padding:48px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .stat strong{
+    display:block;font-size:clamp(36px,4vw,56px);
+    font-weight:300;line-height:1;letter-spacing:-.02em;
+    margin-bottom:8px;
+  }
+  .stat span{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--dim);line-height:1.4;
+  }
+
+  /* ===== КЕЙСЫ ===== */
+  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .case{
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+    background:var(--bg);
+    transition:border-color .35s ease, transform .35s ease, box-shadow .35s ease;
+  }
+  .case:hover{border-color:var(--ink);transform:translateY(-4px);box-shadow:0 12px 32px rgba(21,21,21,.08)}
+  .case-photo{aspect-ratio:4/3;background:#e8e6e0;overflow:hidden}
+  .case-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.03);transition:filter .6s ease}
+  .case:hover .case-photo img{filter:grayscale(0) contrast(1.05)}
+  .case-body{padding:28px 28px 32px}
+  .case-request{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--dim);margin-bottom:14px;
+  }
+  .case h3{font-size:22px;font-weight:500;line-height:1.2;margin-bottom:12px;letter-spacing:-.005em}
+  .case p{font-size:14px;line-height:1.7;color:var(--dim);margin-bottom:20px}
+  .case-result{
+    display:flex;align-items:center;gap:10px;
+    padding-top:20px;border-top:1px solid var(--line);
+    font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .case-result::before{content:'→';font-size:16px}
+
+  /* ===== ОТЗЫВЫ ===== */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .review{
+    padding:36px 32px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    display:flex;flex-direction:column;gap:20px;
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .review:hover{border-color:var(--ink);transform:translateY(-4px)}
+  .review .quote{
+    font-size:44px;line-height:.6;font-weight:700;opacity:.18;
+  }
+  .review p{font-size:17px;line-height:1.6;font-weight:300;flex:1}
+  .review .author{
+    display:flex;align-items:center;gap:14px;
+    padding-top:20px;border-top:1px solid var(--line);
+  }
+  .review .avatar{
+    width:44px;height:44px;border-radius:50%;
+    background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:15px;font-weight:700;flex-shrink:0;
+  }
+  .review .author b{display:block;font-size:13px;font-weight:700;letter-spacing:.02em}
+  .review .author span{display:block;font-size:11px;letter-spacing:.04em;color:var(--dim);margin-top:2px}
+
+  /* ===== ПОРТФОЛИО ===== */
+  .cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+  .cat-btn{padding:10px 20px;border:1px solid var(--line);background:transparent;color:var(--dim);font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .3s;border-radius:100px}
+  .cat-btn:hover{border-color:var(--ink);color:var(--ink)}
+  .cat-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .item{position:relative;aspect-ratio:1/1;background:#e8e6e0;overflow:hidden;cursor:pointer;transition:opacity .4s, transform .4s}
+  .item.hidden{display:none}
+  .item img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08);transition:filter .8s ease, transform 1.4s cubic-bezier(.2,.8,.2,1)}
+  .item:hover img{filter:grayscale(.1);transform:scale(1.05)}
+
+  /* ===== ПАКЕТЫ / СТОИМОСТЬ ===== */
+  .packages{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .package{
+    display:flex;flex-direction:column;
+    padding:36px 32px 32px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    transition:border-color .35s ease, transform .35s ease, box-shadow .35s ease;
+  }
+  .package:hover{border-color:var(--ink);transform:translateY(-6px);box-shadow:0 16px 40px rgba(21,21,21,.08)}
+  .package.featured{
+    background:var(--ink);color:#fff;border-color:var(--ink);
+  }
+  .package.featured .pkg-desc,
+  .package.featured .pkg-includes li,
+  .package.featured .pkg-note{color:rgba(255,255,255,.65)}
+  .package.featured .pkg-includes{border-color:rgba(255,255,255,.15)}
+  .pkg-badge{
+    display:inline-block;padding:6px 14px;
+    background:rgba(255,255,255,.15);
+    border-radius:100px;
+    font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    font-weight:700;margin-bottom:20px;
+  }
+  .pkg-name{font-size:26px;font-weight:500;line-height:1.15;margin-bottom:10px;letter-spacing:-.01em}
+  .pkg-desc{font-size:14px;line-height:1.7;color:var(--dim);margin-bottom:24px;flex:1}
+  .pkg-price{
+    display:flex;align-items:baseline;gap:8px;
+    padding-bottom:24px;margin-bottom:24px;
+    border-bottom:1px solid var(--line);
+  }
+  .package.featured .pkg-price{border-color:rgba(255,255,255,.15)}
+  .pkg-price b{font-size:36px;font-weight:700;letter-spacing:-.02em;line-height:1}
+  .pkg-price span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+  .pkg-includes{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .pkg-includes li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:14px;line-height:1.5;color:var(--dim);
+  }
+  .pkg-includes li::before{
+    content:'';width:16px;height:16px;flex-shrink:0;
+    background:currentColor;opacity:.4;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;
+    margin-top:2px;
+  }
+  .pkg-note{font-size:11px;letter-spacing:.04em;color:var(--dim);margin-bottom:24px}
+  .pkg-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 24px;
+    border-radius:100px;
+    font-size:11px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;
+    transition:all .3s ease;
+    width:100%;
+  }
+  .package .pkg-btn{
+    background:transparent;border:1px solid var(--ink);color:var(--ink);
+  }
+  .package .pkg-btn:hover{background:var(--ink);color:#fff}
+  .package.featured .pkg-btn{
+    background:#fff;color:var(--ink);border-color:#fff;
+  }
+  .package.featured .pkg-btn:hover{background:transparent;color:#fff}
+
+  /* ===== КАК Я РАБОТАЮ ===== */
+  .steps{border-top:1px solid var(--line)}
+  .step{
+    display:grid;
+    grid-template-columns:80px 1fr 1.2fr 1.4fr;
+    gap:32px;
+    padding:36px 0;
+    border-bottom:1px solid var(--line);
+    align-items:baseline;
+    transition:padding-left .4s ease, background .4s ease;
+  }
+  .step:hover{padding-left:20px;background:rgba(21,21,21,.02)}
+  .step .n{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--dim)}
+  .step h3{font-size:22px;font-weight:500;letter-spacing:-.005em;line-height:1.2}
+  .step .when{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .step p{font-size:14px;line-height:1.7;color:var(--dim)}
+
+  /* ===== ОБО МНЕ ===== */
+  .about-body{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .about-body p{font-size:16px;line-height:1.8;font-weight:300;margin-bottom:24px;color:var(--dim)}
+  .about-body p strong{color:var(--ink);font-weight:500}
+  .about-sign{margin-top:40px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  .about-sign span{display:block;font-weight:400;opacity:.55;margin-top:4px;letter-spacing:.1em}
+
+  /* ===== FAQ ===== */
+  .faq{border-top:1px solid var(--line)}
+  .faq-item{
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+  }
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;gap:24px;
+    padding:28px 0;
+    font-size:18px;font-weight:500;letter-spacing:-.005em;
+    transition:padding-left .3s ease;
+  }
+  .faq-item:hover .faq-q{padding-left:8px}
+  .faq-q .icon{
+    font-size:24px;font-weight:300;line-height:1;
+    transition:transform .3s ease;
+    flex-shrink:0;
+  }
+  .faq-item.open .faq-q .icon{transform:rotate(45deg)}
+  .faq-a{
+    max-height:0;overflow:hidden;
+    transition:max-height .5s cubic-bezier(.2,.8,.2,1), padding .5s ease;
+    padding:0;
+  }
+  .faq-item.open .faq-a{
+    max-height:300px;
+    padding:0 0 28px;
+  }
+  .faq-a p{font-size:15px;line-height:1.7;color:var(--dim);max-width:760px}
+
+  /* ===== КОНТАКТЫ ===== */
+  .contact-lead{
+    font-size:clamp(30px,4vw,56px);
+    font-weight:300;
+    line-height:1.05;
+    letter-spacing:-.015em;
+    margin-bottom:24px;
+  }
+  .contact-lead em{font-style:italic}
+  .contact-sub{
+    font-size:16px;line-height:1.6;font-weight:300;
+    color:var(--dim);max-width:520px;margin-bottom:56px;
+  }
+  .contact-buttons{display:grid;grid-template-columns:repeat(3, 1fr);gap:20px}
+  .contact-btn{
+    display:flex;flex-direction:column;gap:8px;
+    padding:32px 28px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    transition:all .35s ease;
+    text-decoration:none;color:var(--ink);
+  }
+  .contact-btn:hover{border-color:var(--ink);background:var(--ink);color:#fff;transform:translateY(-4px)}
+  .contact-btn .label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);transition:color .35s}
+  .contact-btn:hover .label{color:rgba(255,255,255,.55)}
+  .contact-btn .value{font-size:clamp(18px,2vw,22px);font-weight:500;letter-spacing:-.01em;line-height:1.2}
+  .contact-btn .arrow{font-size:20px;margin-top:12px;transition:transform .3s}
+  .contact-btn:hover .arrow{transform:translateX(6px)}
+  .contact-meta{
+    margin-top:48px;
+    padding-top:32px;
+    border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:.14em;
+    color:var(--dim);line-height:1.9;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{padding:60px 20px 40px 200px;border-top:1px solid var(--line);text-align:center}
+  .foot-links{max-width:1320px;margin:0 auto;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+
+  /* ===== ЛАЙТБОКС ===== */
+  .lightbox{position:fixed;inset:0;z-index:9000;background:rgba(252,253,253,.98);display:none;align-items:center;justify-content:center;padding:40px;opacity:0;transition:opacity .3s}
+  .lightbox.active{display:flex;opacity:1}
+  .lightbox img{max-width:88vw;max-height:82vh;object-fit:contain}
+  .lightbox .close{position:absolute;top:28px;right:36px;background:none;border:none;font-size:28px;color:var(--ink);cursor:pointer;line-height:1;font-family:'JetBrains Mono',monospace}
+  .lightbox .nav{position:absolute;top:50%;transform:translateY(-50%);background:none;border:none;font-size:28px;color:var(--ink);cursor:pointer;padding:20px;line-height:1;opacity:.4;transition:opacity .3s}
+  .lightbox .nav:hover{opacity:1}
+  .lightbox .prev{left:20px}
+  .lightbox .next{right:20px}
+
+  /* ===== АДАПТИВ ===== */
+  @media(max-width:1100px){
+    .hero-inner{grid-template-columns:1fr;gap:40px}
+    .hero-visual{max-width:500px;margin:0 auto;width:100%}
+    .stats{grid-template-columns:repeat(2,1fr);gap:32px 24px}
+    .cases,.reviews,.packages{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(3,1fr)}
+    .about-body{grid-template-columns:1fr;gap:40px}
+    .contact-buttons{grid-template-columns:1fr}
+    .step{grid-template-columns:60px 1fr;gap:16px 20px}
+    .step .when,.step p{grid-column:2/-1}
+  }
+
+  @media(max-width:680px){
+    .side-panel{display:none}
+    .mobile-header{display:flex}
+    .hero{padding:100px 16px 40px 16px;min-height:auto}
+    section{padding:80px 16px}
+    footer{padding:40px 16px 30px 16px}
+
+    .hero-copy h1{font-size:32px}
+    .hero-copy .lead{font-size:15px}
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .btn-primary,.btn-ghost{justify-content:center}
+    .hero-visual{min-height:340px}
+
+    .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
+    .stats{grid-template-columns:1fr 1fr;gap:28px 20px}
+    .stat strong{font-size:40px}
+    .step{grid-template-columns:1fr;gap:6px}
+    .step .when,.step p{grid-column:auto}
+    .lightbox .nav{display:none}
+    .package{padding:28px 24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ЛЕВАЯ ПАНЕЛЬ -->
+<!-- ЗАМЕНИТЬ: если другой бренд — поменяйте The Photo Lab / Volkov Artem -->
+<aside class="side-panel">
+  <div class="brand">
+    <span class="line1">The Photo Lab</span>
+    <span class="line2">Volkov Artem</span>
+  </div>
+  <nav class="side-nav" id="sideNav">
+    <a href="#cases" data-section="cases">Работы</a>
+    <a href="#reviews" data-section="reviews">Отзывы</a>
+    <a href="#packages" data-section="packages">Пакеты</a>
+    <a href="#process" data-section="process">Как я работаю</a>
+    <a href="#about" data-section="about">Обо мне</a>
+    <a href="#contact" data-section="contact">Контакты</a>
+  </nav>
+</aside>
+
+<!-- МОБИЛЬНАЯ ШАПКА -->
+<header class="mobile-header" id="mobileHeader">
+  <div class="mobile-brand">
+    The Photo Lab Volkov Artem
+    <span>Фотограф · Пермь</span>
+  </div>
+  <button class="burger" id="burger" aria-label="Меню">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- МОБИЛЬНОЕ МЕНЮ -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="menu-brand">
+    The Photo Lab Volkov Artem
+    <span>Фотограф · Пермь</span>
+  </div>
+  <a href="#cases">Работы</a>
+  <a href="#reviews">Отзывы</a>
+  <a href="#packages">Пакеты</a>
+  <a href="#process">Как я работаю</a>
+  <a href="#about">Обо мне</a>
+  <a href="#contact">Контакты</a>
+</div>
+
+<!-- HERO = ОБЕЩАНИЕ -->
+<!-- ЗАМЕНИТЬ: тексты hero — если фотограф так не говорит, поправьте -->
+<!-- ЗАМЕНИТЬ: фото в hero — images/1.webp, 3.webp, 5.webp -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Фотограф в Перми</span>
+      <h1>Снимаю людей, которые <em>ненавидят фотографироваться</em></h1>
+      <p class="lead">
+        Без «встань вот так», без «улыбнись», без десяти дублей. Просто приходи — <strong>остальное сделает свет</strong>. Отдаю 30–50 обработанных кадров за 5 дней.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          Записаться на съёмку <span class="arrow">→</span>
+        </a>
+        <a href="#cases" class="btn-ghost">
+          Посмотреть работы
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-photo p1"><img src="images/1.webp" width="3860" height="5790" loading="eager" fetchpriority="high" alt="" decoding="async"></div>
+      <div class="hero-photo p2"><img src="images/3.webp" width="4000" height="6000" loading="eager" fetchpriority="high" alt="" decoding="async"></div>
+      <div class="hero-photo p3"><img src="images/5.webp" width="2560" height="1706" loading="lazy" alt="" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ЦИФРЫ -->
+<!-- ЗАМЕНИТЬ: 7 лет, 500+ съёмок, 5 дней, 30–50 кадров — на реальные -->
+<!-- Если цифр нет — уберите этот блок целиком -->
+<section style="padding-top:0;padding-bottom:80px">
+  <div class="container">
+    <div class="stats reveal">
+      <div class="stat"><strong>7</strong><span>лет в фотографии</span></div>
+      <div class="stat"><strong>500+</strong><span>съёмок в Перми и крае</span></div>
+      <div class="stat"><strong>5</strong><span>дней на обработку</span></div>
+      <div class="stat"><strong>30–50</strong><span>кадров в каждой съёмке</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- КЕЙСЫ -->
+<!-- ЗАМЕНИТЬ: три истории — сейчас гипотезы. Заменить на реальные или уберите блок -->
+<section id="cases">
+  <div class="container">
+    <div class="section-label reveal">Работы</div>
+    <h2 class="section-title reveal">Запрос → <em>результат</em></h2>
+    <p class="section-sub reveal">Три истории о том, как это работает на практике. Без «просто фото» — с задачей и результатом.</p>
+
+    <div class="cases">
+
+      <!-- ЗАМЕНИТЬ: кейс 1 — текст и фото -->
+      <div class="case reveal">
+        <div class="case-photo"><img src="images/2.webp" width="1280" height="1920" loading="lazy" alt="" decoding="async"></div>
+        <div class="case-body">
+          <div class="case-request">Запрос</div>
+          <h3>«Нужны фото для сайта, но я стесняюсь камеры»</h3>
+          <p>Первый раз на съёмке. Боялась, что получится «как в поликлинике». Работали 2 часа на улицах Перми, без постановки.</p>
+          <div class="case-result">40 кадров для сайта и соцсетей</div>
+        </div>
+      </div>
+
+      <!-- ЗАМЕНИТЬ: кейс 2 — текст и фото -->
+      <div class="case reveal d1">
+        <div class="case-photo"><img src="images/4.webp" width="1706" height="2560" loading="lazy" alt="" decoding="async"></div>
+        <div class="case-body">
+          <div class="case-request">Запрос</div>
+          <h3>«Нужны живые фото для бренда одежды»</h3>
+          <p>Каталог из 12 позиций. Съёмка в двух локациях за один день. Отдали 60 обработанных кадров за 4 дня.</p>
+          <div class="case-result">60 кадров, каталог запущен в срок</div>
+        </div>
+      </div>
+
+      <!-- ЗАМЕНИТЬ: кейс 3 — текст и фото -->
+      <div class="case reveal d2">
+        <div class="case-photo"><img src="images/6.webp" width="2088" height="2560" loading="lazy" alt="" decoding="async"></div>
+        <div class="case-body">
+          <div class="case-request">Запрос</div>
+          <h3>«Семейная съёмка — дети не сидят на месте»</h3>
+          <p>Двое детей, 4 и 7 лет. Никаких «сядьте ровно». Просто гуляли в парке, я снимал. Получилось 50 тёплых кадров.</p>
+          <div class="case-result">50 кадров, все довольны</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<!-- ЗАМЕНИТЬ: имена, роли, цитаты — сейчас заглушки. Заменить на реальных клиентов -->
+<section id="reviews" style="background:rgba(21,21,21,.02)">
+  <div class="container">
+    <div class="section-label reveal">Отзывы</div>
+    <h2 class="section-title reveal">Что говорят <em>клиенты</em></h2>
+
+    <div class="reviews">
+
+      <!-- ЗАМЕНИТЬ: отзыв 1 -->
+      <div class="review reveal">
+        <span class="quote">“</span>
+        <p>Артём снял серию для нашего бренда — получилось именно то, что мы хотели. Профессионально, спокойно, в срок.</p>
+        <div class="author">
+          <div class="avatar">М</div>
+          <div>
+            <b>Мария К.</b>
+            <span>маркетинг, бренд одежды</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЗАМЕНИТЬ: отзыв 2 -->
+      <div class="review reveal d1">
+        <span class="quote">“</span>
+        <p>Я боюсь камеры. Артём сделал так, что я про неё забыла. Кадры получились живые, настоящие — именно то, что я хотела.</p>
+        <div class="author">
+          <div class="avatar">И</div>
+          <div>
+            <b>Ирина П.</b>
+            <span>первая съёмка в жизни</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ЗАМЕНИТЬ: отзыв 3 -->
+      <div class="review reveal d2">
+        <span class="quote">“</span>
+        <p>Автосъёмка — отдельный вид искусства. Свет, ракурсы, детали — всё на высшем уровне. Рекомендую.</p>
+        <div class="author">
+          <div class="avatar">Д</div>
+          <div>
+            <b>Дмитрий С.</b>
+            <span>автовладелец</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ПОРТФОЛИО -->
+<!-- ЗАМЕНИТЬ: категории и фото — под реальные работы -->
+<section id="works">
+  <div class="container">
+    <div class="section-label reveal">Портфолио</div>
+    <h2 class="section-title reveal">Избранные <em>кадры</em></h2>
+    <p class="section-sub reveal">Всё, что я снимаю — люди, авто, проекты, природа. Нажмите на фото, чтобы открыть.</p>
+
+    <div class="cats reveal">
+      <button class="cat-btn active" data-filter="all">Все</button>
+      <button class="cat-btn" data-filter="people">Люди</button>
+      <button class="cat-btn" data-filter="auto">Авто</button>
+      <button class="cat-btn" data-filter="projects">Проекты</button>
+      <button class="cat-btn" data-filter="nature">Природа</button>
+    </div>
+
+    <div class="gallery" id="gallery">
+      <div class="item reveal" data-category="people"><img src="images/1.webp" width="3860" height="5790" loading="lazy" alt="" decoding="async"></div>
+      <div class="item reveal d1" data-category="people"><img src="images/2.webp" width="1280" height="1920" loading="lazy" alt="" decoding="async"></div>
+      <div class="item reveal d2" data-category="projects"><img src="images/3.webp" width="4000" height="6000" loading="lazy" alt="" decoding="async"></div>
+      <div class="item reveal" data-category="auto"><img src="images/4.webp" width="1706" height="2560" loading="lazy" alt="" decoding="async"></div>
+      <div class="item reveal d1" data-category="auto"><img src="images/5.webp" width="2560" height="1706" loading="lazy" alt="" decoding="async"></div>
+      <div class="item reveal d2" data-category="nature"><img src="images/6.webp" width="2088" height="2560" loading="lazy" alt="" decoding="async"></div>
+      <div class="item reveal" data-category="projects"><img src="images/7.webp" width="1706" height="2560" loading="lazy" alt="" decoding="async"></div>
+      <div class="item reveal d1" data-category="auto"><img src="images/8.webp" width="1156" height="832" loading="lazy" alt="" decoding="async"></div>
+      <div class="item reveal d2" data-category="people"><img src="images/9.webp" width="1280" height="1567" loading="lazy" alt="" decoding="async"></div>
+      <div class="item reveal" data-category="nature"><img src="images/10.webp" width="1280" height="1920" loading="lazy" alt="" decoding="async"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ПАКЕТЫ -->
+<!-- ЗАМЕНИТЬ: названия, цены, состав пакетов — на реальные услуги -->
+<section id="packages" style="background:rgba(21,21,21,.02)">
+  <div class="container">
+    <div class="section-label reveal">Пакеты</div>
+    <h2 class="section-title reveal">Что входит <em>в съёмку</em></h2>
+    <p class="section-sub reveal">Три пакета — от короткой прогулки до полного дня. В каждом: помощь с локацией, направление на съёмке и обработка.</p>
+
+    <div class="packages">
+
+      <!-- ЗАМЕНИТЬ: пакет 1 -->
+      <div class="package reveal">
+        <div class="pkg-name">Прогулка</div>
+        <div class="pkg-desc">Короткая съёмка на 1 час. Для тех, кто хочет попробовать или обновить пару кадров.</div>
+        <div class="pkg-price"><b>1 500 ₽</b><span>/ час</span></div>
+        <ul class="pkg-includes">
+          <li>1 час съёмки</li>
+          <li>15 обработанных кадров</li>
+          <li>Помощь с локацией и позированием</li>
+          <li>Готово за 3 дня</li>
+        </ul>
+        <a href="#contact" class="pkg-btn">Записаться</a>
+      </div>
+
+      <!-- ЗАМЕНИТЬ: пакет 2 (выделенный) -->
+      <div class="package featured reveal d1">
+        <span class="pkg-badge">Чаще всего выбирают</span>
+        <div class="pkg-name">Портрет</div>
+        <div class="pkg-desc">2 часа съёмки. Для портрета, индивидуальной сессии или съёмки для соцсетей.</div>
+        <div class="pkg-price"><b>2 000 ₽</b><span>/ час</span></div>
+        <ul class="pkg-includes">
+          <li>2 часа съёмки</li>
+          <li>30 обработанных кадров</li>
+          <li>Помощь с образом и локацией</li>
+          <li>Готово за 5 дней</li>
+        </ul>
+        <a href="#contact" class="pkg-btn">Записаться</a>
+      </div>
+
+      <!-- ЗАМЕНИТЬ: пакет 3 -->
+      <div class="package reveal d2">
+        <div class="pkg-name">Семья</div>
+        <div class="pkg-desc">2 часа съёмки для семьи. Дети, родители, бабушки — всем найдётся кадр.</div>
+        <div class="pkg-price"><b>2 500 ₽</b><span>/ час</span></div>
+        <ul class="pkg-includes">
+          <li>2 часа съёмки</li>
+          <li>40 обработанных кадров</li>
+          <li>Локация на выбор: парк, дом, город</li>
+          <li>Готово за 5 дней</li>
+        </ul>
+        <a href="#contact" class="pkg-btn">Записаться</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- КАК Я РАБОТАЮ -->
+<!-- ЗАМЕНИТЬ: сроки и шаги — если процесс другой, поправьте -->
+<section id="process">
+  <div class="container">
+    <div class="section-label reveal">Как я работаю</div>
+    <h2 class="section-title reveal">Что будет <em>после заявки</em></h2>
+
+    <div class="steps">
+      <div class="step reveal">
+        <span class="n">01</span>
+        <h3>Созвон 15 минут</h3>
+        <span class="when">До съёмки</span>
+        <p>Обсуждаем идею, локацию и настроение. Я скажу, что получится, и сколько это будет стоить.</p>
+      </div>
+      <div class="step reveal d1">
+        <span class="n">02</span>
+        <h3>Подготовка</h3>
+        <span class="when">За 1–2 дня</span>
+        <p>Я подберу локацию, покажу референсы, подскажу, что надеть. Ты просто приходишь.</p>
+      </div>
+      <div class="step reveal d2">
+        <span class="n">03</span>
+        <h3>Съёмка</h3>
+        <span class="when">1–2 часа</span>
+        <p>Я направляю, но не ломаю. Можно просто ходить и разговаривать. Получится живо.</p>
+      </div>
+      <div class="step reveal d2">
+        <span class="n">04</span>
+        <h3>Отбор и обработка</h3>
+        <span class="when">3–5 дней</span>
+        <p>Я отбираю лучшие кадры и аккуратно обрабатываю. Ты не выбираешь из 300 фото — получаешь 30–50 готовых.</p>
+      </div>
+      <div class="step reveal d2">
+        <span class="n">05</span>
+        <h3>Передача</h3>
+        <span class="when">Готово</span>
+        <p>Финальные кадры в высоком разрешении — в облаке. Можно скачать и сразу публиковать.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ОБО МНЕ -->
+<!-- ЗАМЕНИТЬ: тексты — если фотограф так не говорит, поправьте -->
+<section id="about">
+  <div class="container">
+    <div class="section-label reveal">Обо мне</div>
+    <h2 class="section-title reveal">Кто с вами <em>будет работать</em></h2>
+
+    <div class="about-body">
+      <div class="reveal">
+        <p>
+          Меня зовут Артём. Я фотограф из Перми. Снимаю людей, которые никогда не позировали, и бренды, которым нужны не «картинки», а <strong>результат</strong>.
+        </p>
+        <p>
+          Я не люблю слово «фотосессия» — оно про «встань вот так». Мне ближе <strong>прогулка с камерой</strong>, где ты просто живёшь, а я ловлю моменты. Без пафоса, без десяти дублей.
+        </p>
+      </div>
+      <div class="reveal d1">
+        <p>
+          За 7 лет — 500+ съёмок. Люди, машины, еда, коты, рассветы над Камой. Если у тебя есть идея, которая не вписывается в стандарт, — <strong>расскажи</strong>, и я скажу «да».
+        </p>
+        <p>
+          Мне важно, чтобы тебе было <strong>спокойно</strong>. Я подскажу, направлю, покажу — но не буду ломать. Просто приходи — остальное сделает свет.
+        </p>
+
+        <div class="about-sign">
+          Артём Волков
+          <span>Фотограф · Пермь</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<!-- ЗАМЕНИТЬ: ответы про оплату, сроки, «9 из 10» — на реальные условия -->
+<section id="faq" style="background:rgba(21,21,21,.02)">
+  <div class="container">
+    <div class="section-label reveal">Частые вопросы</div>
+    <h2 class="section-title reveal">Что обычно <em>спрашивают</em></h2>
+
+    <div class="faq">
+      <div class="faq-item reveal">
+        <div class="faq-q">А если я не умею позировать?<span class="icon">+</span></div>
+        <div class="faq-a"><p>Это нормально. Я не буду говорить «встань вот так». Я просто попрошу тебя быть собой — а если совсем не получается, предложу простые движения, которые работают. 9 из 10 клиентов — люди без опыта съёмок.</p></div>
+      </div>
+      <div class="faq-item reveal d1">
+        <div class="faq-q">Сколько ждать фотографии?<span class="icon">+</span></div>
+        <div class="faq-a"><p>3–5 дней после съёмки. Если нужно срочно — скажу, когда сможешь получить раньше.</p></div>
+      </div>
+      <div class="faq-item reveal d2">
+        <div class="faq-q">Что если мне не понравится результат?<span class="icon">+</span></div>
+        <div class="faq-a"><p>Перед съёмкой мы обсуждаем идею и показываю референсы — так что результат не будет неожиданным. Если что-то не так, всегда можно переделать кадр или сделать ещё один круг.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <div class="faq-q">Можно ли на съёмку с детьми?<span class="icon">+</span></div>
+        <div class="faq-a"><p>Да. Я снимаю семьи с детьми — от 1 года. Без «сядьте ровно», просто гуляем, а я снимаю.</p></div>
+      </div>
+      <div class="faq-item reveal d1">
+        <div class="faq-q">Как оплатить?<span class="icon">+</span></div>
+        <div class="faq-a"><p>50% предоплата — чтобы забронировать дату, 50% после съёмки. Перевод по номеру или карте.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<!-- ЗАМЕНИТЬ: email, VK, TG — на реальные ссылки. Убрать onclick="alert(...)" -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label reveal">Контакты</div>
+
+    <h2 class="contact-lead reveal">
+      Напишите — и я <em>отвечу в течение часа</em>
+    </h2>
+    <p class="contact-sub reveal">
+      Расскажите, что хотите снять. Я скажу, сколько это будет стоить, как пройдёт и когда сможем.
+    </p>
+
+    <div class="contact-buttons">
+
+      <!-- ЗАМЕНИТЬ: href="mailto:..." и убрать onclick -->
+      <a href="#" class="contact-btn reveal" onclick="event.preventDefault(); alert('Email — заглушка. Скоро здесь будет реальный адрес.');">
+        <span class="label">Email</span>
+        <span class="value">artem@volkov-photo.ru</span>
+        <span class="arrow">→</span>
+      </a>
+
+      <!-- ЗАМЕНИТЬ: href="https://vk.com/..." и убрать onclick -->
+      <a href="#" class="contact-btn reveal d1" onclick="event.preventDefault(); alert('VK — заглушка. Скоро здесь будет ссылка на профиль.');">
+        <span class="label">VK</span>
+        <span class="value">vk.com/volkov.photo</span>
+        <span class="arrow">→</span>
+      </a>
+
+      <!-- ЗАМЕНИТЬ: href="https://t.me/..." и убрать onclick -->
+      <a href="#" class="contact-btn reveal d2" onclick="event.preventDefault(); alert('Telegram — заглушка. Скоро здесь будет ссылка на канал.');">
+        <span class="label">Telegram</span>
+        <span class="value">@volkov_photo</span>
+        <span class="arrow">→</span>
+      </a>
+
+    </div>
+
+    <div class="contact-meta reveal">
+      Город: Пермь, Россия<br>
+      Работаю по Перми и Пермскому краю
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-links">
+    © 2026 The Photo Lab Volkov Artem
+  </div>
+</footer>
+
+<!-- ЛАЙТБОКС -->
+<div class="lightbox" id="lightbox">
+  <button class="close" onclick="closeLightbox()">×</button>
+  <button class="nav prev" onclick="prevImage()">←</button>
+  <button class="nav next" onclick="nextImage()">→</button>
+  <img src="" alt="" id="lbImg">
+</div>
+
+<script>
+  /* ===== БУРГЕР ===== */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ===== ПОДСВЕТКА АКТИВНОГО РАЗДЕЛА ===== */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.side-nav a');
+
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach(s => navObserver.observe(s));
+
+  /* ===== REVEAL ===== */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ===== FAQ ===== */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+
+  /* ===== ФИЛЬТР ПОРТФОЛИО ===== */
+  const catBtns = document.querySelectorAll('.cat-btn');
+  const items = document.querySelectorAll('.item');
+
+  catBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      catBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+
+      items.forEach(item => {
+        const match = filter === 'all' || item.dataset.category === filter;
+        item.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  /* ===== ЛАЙТБОКС ===== */
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  let currentIndex = 0;
+  let visibleItems = [];
+
+  function updateVisibleItems() {
+    visibleItems = [...items].filter(i => !i.classList.contains('hidden'));
+  }
+
+  items.forEach(item => {
+    item.addEventListener('click', () => {
+      updateVisibleItems();
+      currentIndex = visibleItems.indexOf(item);
+      openLightbox(visibleItems[currentIndex]);
+    });
+  });
+
+  function openLightbox(item) {
+    const img = item.querySelector('img');
+    lbImg.src = img.src;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function nextImage() {
+    if (!visibleItems.length) return;
+    currentIndex = (currentIndex + 1) % visibleItems.length;
+    openLightbox(visibleItems[currentIndex]);
+  }
+
+  function prevImage() {
+    if (!visibleItems.length) return;
+    currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
+    openLightbox(visibleItems[currentIndex]);
+  }
+
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowRight') nextImage();
+    if (e.key === 'ArrowLeft') prevImage();
+  });
+</script>
+
+</body>
+</html>
